@@ -20,6 +20,8 @@ def main() -> None:
     output_path = output_dir / "entry.txt"
     output_path.write_bytes(entry_bytes)
     output_path.chmod(0o644)
+    if output_path.read_bytes() != entry_bytes:
+        raise ValueError("The written entry does not match the source recipe bytes.")
 
 
 if __name__ == "__main__":
